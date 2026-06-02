@@ -77,22 +77,33 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Dev Homoeopathic Medical Store And Clinic — Chinhat, Lucknow" },
+      {
+        name: "description",
+        content:
+          "Trusted homeopathic clinic and pharmacy in Chinhat, Lucknow. Genuine medicines, expert consultation and patient-first care. Open daily 9 AM – 11 PM.",
+      },
+      { name: "theme-color", content: "#1E4D3D" },
+      { property: "og:title", content: "Dev Homoeopathic Medical Store And Clinic" },
+      {
+        property: "og:description",
+        content:
+          "Quality homeopathic medicines and trusted doctor consultation in Chinhat, Lucknow.",
+      },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: appCss,
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap",
       },
     ],
   }),
+
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
