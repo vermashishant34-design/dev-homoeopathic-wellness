@@ -3,14 +3,14 @@ import { MessageCircle } from "lucide-react";
 export function FloatingWhatsApp() {
   return (
     <a
-      href="https://wa.me/919838722334?text=Hello%2C%20I%20would%20like%20to%20book%20a%20consultation."
+      href="https://wa.me/919838722334?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20a%20medicine."
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
-      className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 rounded-full bg-[var(--whatsapp)] text-white px-4 py-3 shadow-lg shadow-black/15 hover:scale-105 transition-transform"
+      className="hidden lg:inline-flex fixed bottom-6 right-6 z-50 items-center gap-2 rounded-full bg-[var(--whatsapp)] text-white px-5 py-3.5 shadow-[0_10px_30px_rgba(0,0,0,0.18)] hover:scale-105 transition-transform"
     >
       <MessageCircle className="h-5 w-5" />
-      <span className="hidden sm:inline text-sm font-medium">WhatsApp</span>
+      <span className="text-sm font-semibold">WhatsApp</span>
     </a>
   );
 }

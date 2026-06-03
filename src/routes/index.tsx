@@ -4,44 +4,37 @@ import {
   MessageCircle,
   MapPin,
   Clock,
-  Mail,
   ArrowUpRight,
-  Star,
-  Check,
-  Stethoscope,
-  HeartPulse,
-  Baby,
-  Flower2,
-  ShieldCheck,
+  Truck,
+  Pill,
+  CalendarCheck,
+  HelpCircle,
+  Sparkles,
+  MoonStar,
+  PackageCheck,
+  BadgePercent,
   Leaf,
-  CalendarClock,
-  Activity,
 } from "lucide-react";
-import heroImage from "@/assets/hero-clinic.jpg";
-import aboutImage from "@/assets/about-remedies.jpg";
+import storeAsset from "@/assets/store.png.asset.json";
 import { SiteNav } from "@/components/site/SiteNav";
 import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
-import { FAQ } from "@/components/site/FAQ";
 
 const PHONE = "9838722334";
-const WHATSAPP = "https://wa.me/919838722334?text=Hello%2C%20I%20would%20like%20to%20book%20a%20consultation.";
+const WA_BASE = "https://wa.me/919838722334";
+const wa = (msg: string) => `${WA_BASE}?text=${encodeURIComponent(msg)}`;
 const ADDRESS =
-  "Ram Ashrey Square, Matiyari, Opposite Citycart, Adarsh Nagar Chauraha, Chinhat, Lucknow, Uttar Pradesh 226028";
-const MAPS_DIR = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-  "Dev Homoeopathic Medical Store And Clinic, " + ADDRESS,
-)}`;
+  "Ram Ashrey Square, Matiyari, opposite Citycart, Adarsh Nagar Chauraha, Chinhat, Lucknow, Uttar Pradesh 226028";
 const MAPS_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(
   "Ram Ashrey Square Matiyari Chinhat Lucknow 226028",
 )}&output=embed`;
 
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
-  "@type": ["MedicalClinic", "Pharmacy", "LocalBusiness"],
-  name: "Dev Homoeopathic Medical Store And Clinic",
-  image: "https://devhomoeopathic.com/og.jpg",
+  "@type": ["Pharmacy", "LocalBusiness"],
+  name: "Dev Homoeopathic Medical Store & Clinic",
   telephone: "+91-9838722334",
-  email: "clinic@devhomoeopathic.com",
   priceRange: "₹₹",
+  image: storeAsset.url,
   address: {
     "@type": "PostalAddress",
     streetAddress: "Ram Ashrey Square, Matiyari, Opposite Citycart, Adarsh Nagar Chauraha",
@@ -50,56 +43,36 @@ const localBusinessJsonLd = {
     postalCode: "226028",
     addressCountry: "IN",
   },
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
-      ],
-      opens: "09:00",
-      closes: "23:00",
-    },
-  ],
+  openingHoursSpecification: [{
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    opens: "09:00",
+    closes: "23:00",
+  }],
   areaServed: "Lucknow",
   description:
-    "Trusted homeopathic clinic and medical store in Chinhat, Lucknow offering genuine medicines, expert doctor consultation and personalised care.",
+    "Homeopathic medical store in Chinhat, Lucknow offering Indian and German medicines, free home delivery and heavy discount.",
 };
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      {
-        title: "Dev Homoeopathic Medical Store And Clinic — Chinhat, Lucknow",
-      },
+      { title: "Dev Homoeopathic Medical Store & Clinic — Chinhat, Lucknow" },
       {
         name: "description",
         content:
-          "Trusted homeopathic clinic and pharmacy in Chinhat, Lucknow. Genuine medicines, expert consultation and personalised care. Open daily 9 AM – 11 PM.",
+          "Trusted homeopathic medical store in Lucknow (Chinhat). Indian & German all range medicines, free home delivery, 10–20% off. Call 9838722334.",
       },
-      {
-        property: "og:title",
-        content: "Dev Homoeopathic Medical Store And Clinic — Chinhat, Lucknow",
-      },
+      { property: "og:title", content: "Dev Homoeopathic Medical Store & Clinic — Lucknow" },
       {
         property: "og:description",
-        content:
-          "Quality homeopathic medicines and trusted doctor consultation in Chinhat, Lucknow.",
+        content: "Indian & German homeopathic medicines. Free home delivery. Heavy discount.",
       },
       { property: "og:url", content: "/" },
+      { property: "og:image", content: storeAsset.url },
     ],
     links: [{ rel: "canonical", href: "/" }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify(localBusinessJsonLd),
-      },
-    ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(localBusinessJsonLd) }],
   }),
   component: Index,
 });
@@ -108,15 +81,14 @@ function Index() {
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
       <SiteNav />
-      <main>
+      <main className="pb-20 lg:pb-0">
         <Hero />
-        <TrustStrip />
-        <About />
+        <Announcement />
         <WhyUs />
+        <StorePhotos />
+        <BannerCard />
+        <About />
         <Services />
-        <Quote />
-        <Testimonials />
-        <FAQSection />
         <Contact />
       </main>
       <Footer />
@@ -125,81 +97,129 @@ function Index() {
   );
 }
 
+/* ---------------- Helpers ---------------- */
+function ActionRow({
+  icon: Icon,
+  title,
+  subtitle,
+  waMsg,
+}: {
+  icon: typeof Phone;
+  title: string;
+  subtitle: string;
+  waMsg: string;
+}) {
+  return (
+    <div className="flex items-center gap-4 py-4">
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-tint text-primary">
+        <Icon className="h-5 w-5" />
+      </span>
+      <div className="flex-1 min-w-0">
+        <p className="font-display font-bold text-foreground leading-tight">{title}</p>
+        <p className="text-xs text-muted-foreground mt-0.5">{subtitle}</p>
+      </div>
+      <div className="flex items-center gap-2">
+        <a
+          href={wa(waMsg)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${title} on WhatsApp`}
+          className="inline-flex items-center justify-center h-9 w-9 rounded-full bg-[var(--whatsapp)] text-white hover:opacity-90"
+        >
+          <MessageCircle className="h-4 w-4" />
+        </a>
+        <a
+          href={`tel:${PHONE}`}
+          aria-label={`${title} by call`}
+          className="inline-flex items-center justify-center h-9 w-9 rounded-full bg-muted text-foreground/70 hover:bg-foreground/10"
+        >
+          <Phone className="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  );
+}
+
 /* ---------------- Hero ---------------- */
 function Hero() {
   return (
-    <section className="relative isolate overflow-hidden pt-28 lg:pt-36 pb-20 lg:pb-28">
-      <div className="container-prose grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+    <section className="pt-28 lg:pt-36 pb-20 lg:pb-28">
+      <div className="container-prose grid lg:grid-cols-12 gap-12 lg:gap-14 items-start">
         <div className="lg:col-span-7 fade-up">
-          <div className="flex items-center gap-3 mb-7">
-            <span className="hairline-gold w-10" />
-            <span className="eyebrow">Chinhat · Lucknow</span>
-          </div>
-          <h1 className="font-display text-[2.6rem] sm:text-5xl lg:text-[4.2rem] leading-[1.05] text-primary">
-            Trusted Homeopathic Care
+          <span className="eyebrow-pill">
+            <Sparkles className="h-3.5 w-3.5" />
+            Lucknow's Trusted Homeopathic Store
+          </span>
+
+          <h1 className="mt-6 font-display font-black text-[2.4rem] sm:text-5xl lg:text-[3.75rem] leading-[1.05] text-primary">
+            Natural Healing.
             <br />
-            <span className="italic text-foreground">in Chinhat, Lucknow.</span>
+            Trusted Medicines.
+            <br />
+            <span className="text-fresh">Right At Your Door.</span>
           </h1>
-          <p className="mt-7 max-w-xl text-base lg:text-lg text-muted-foreground leading-relaxed">
-            Quality homeopathic medicines, expert consultation and personalised
-            care for every family — under one trusted roof, open daily from 9 AM
-            to 11 PM.
+
+          <p className="mt-6 text-base text-muted-foreground max-w-xl">
+            Primarily a Homeopathic Medical Store — Consultation available on request.
+          </p>
+          <p className="mt-2 text-sm text-foreground/70 max-w-xl">
+            Stocking all ranges of Indian and German Homeopathic Medicines.
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-3">
-            <a
-              href={WHATSAPP}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-6 py-3.5 text-sm font-medium hover:bg-primary/90 transition-colors"
-            >
-              Book Consultation
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-            <a
-              href={`tel:${PHONE}`}
-              className="inline-flex items-center gap-2 rounded-full border border-primary/25 px-6 py-3.5 text-sm font-medium text-primary hover:bg-primary/5 transition-colors"
-            >
-              <Phone className="h-4 w-4" /> Call Now
-            </a>
-            <a
-              href={WHATSAPP}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full text-sm text-foreground/70 hover:text-primary px-2 py-3.5"
-            >
-              <MessageCircle className="h-4 w-4" /> WhatsApp us
-            </a>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <span className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-4 py-2 text-sm font-semibold">
+              <Truck className="h-4 w-4" /> Free Home Delivery
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-full bg-fresh text-primary-foreground px-4 py-2 text-sm font-semibold">
+              <BadgePercent className="h-4 w-4" /> 10–20% Off All Medicines
+            </span>
           </div>
 
-          <dl className="mt-14 grid grid-cols-3 gap-6 max-w-lg fade-up-delay-2">
-            <Stat k="Open" v="9 AM – 11 PM" />
-            <Stat k="Years of trust" v="Local clinic" />
-            <Stat k="Brands stocked" v="All major" />
-          </dl>
+          <div className="mt-8 card-soft p-2 sm:p-4 divide-y divide-border">
+            <ActionRow
+              icon={CalendarCheck}
+              title="Book Appointment"
+              subtitle="WhatsApp or Call 9838722334"
+              waMsg="Hello, I would like to book an appointment."
+            />
+            <ActionRow
+              icon={Truck}
+              title="Free Home Delivery"
+              subtitle="WhatsApp or Call 9838722334"
+              waMsg="Hello, I would like to order medicines with home delivery."
+            />
+            <ActionRow
+              icon={Pill}
+              title="Medicine Availability Check"
+              subtitle="WhatsApp or Call 9838722334"
+              waMsg="Hello, please confirm availability of this medicine: "
+            />
+            <ActionRow
+              icon={HelpCircle}
+              title="Any Query"
+              subtitle="WhatsApp or Call 9838722334"
+              waMsg="Hello, I have a query."
+            />
+          </div>
         </div>
 
-        <div className="lg:col-span-5 fade-up-delay-1">
+        <div className="lg:col-span-5 fade-up-d1 lg:sticky lg:top-28">
           <div className="relative">
-            <div className="absolute -inset-3 rounded-[2rem] bg-primary/5" aria-hidden />
-            <img
-              src={heroImage}
-              alt="Homeopathic medicines on display at Dev Homoeopathic clinic in Chinhat, Lucknow"
-              width={1600}
-              height={1200}
-              className="relative rounded-[1.75rem] w-full h-[460px] lg:h-[560px] object-cover shadow-[0_20px_60px_-30px_rgba(30,77,61,0.45)]"
-            />
-            <div className="absolute bottom-5 left-5 right-5 lg:left-auto lg:-bottom-6 lg:right-6 lg:w-64 rounded-2xl bg-background/95 backdrop-blur p-5 border border-border shadow-lg">
-              <div className="flex items-center gap-2 text-primary">
-                <Clock className="h-4 w-4" />
-                <span className="text-xs uppercase tracking-[0.18em]">Open today</span>
+            <div className="card-soft overflow-hidden">
+              <img
+                src={storeAsset.url}
+                alt="Dev Homoeopathic Medical Store interior — fully stocked shelves of Indian and German homeopathic medicines in Chinhat, Lucknow"
+                width={1400}
+                height={1800}
+                className="w-full h-[480px] lg:h-[620px] object-cover"
+              />
+            </div>
+            <div className="absolute -bottom-6 left-5 lg:-left-6 w-[78%] sm:w-72 rounded-2xl bg-primary text-primary-foreground p-5 shadow-[0_18px_40px_rgba(27,77,30,0.35)]">
+              <div className="flex items-center gap-2 text-primary-foreground/80 text-[10px] uppercase tracking-[0.2em] font-semibold">
+                <Clock className="h-3.5 w-3.5" /> Open today
               </div>
-              <p className="mt-2 font-display text-xl text-foreground">
-                9:00 AM – 11:00 PM
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Walk-in and appointments welcome.
-              </p>
+              <p className="mt-2 font-display font-black text-2xl">{PHONE}</p>
+              <p className="mt-1 text-xs text-primary-foreground/80">Open till 11 PM · Call or WhatsApp</p>
             </div>
           </div>
         </div>
@@ -208,92 +228,31 @@ function Hero() {
   );
 }
 
-function Stat({ k, v }: { k: string; v: string }) {
-  return (
-    <div>
-      <dt className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-        {k}
-      </dt>
-      <dd className="mt-1.5 font-display text-base text-foreground">{v}</dd>
+/* ---------------- Announcement Ticker ---------------- */
+function Announcement() {
+  const items = [
+    "✦ Free Home Delivery Across Lucknow",
+    "✦ 10% to 20% Off on All Medicines",
+    "✦ Indian & German All Range Available",
+  ];
+  const row = (
+    <div className="flex shrink-0 items-center gap-12 px-6 text-sm font-semibold">
+      {items.map((t) => (
+        <span key={t}>{t}</span>
+      ))}
     </div>
   );
-}
-
-/* ---------------- Trust strip ---------------- */
-function TrustStrip() {
-  const items = [
-    { icon: ShieldCheck, label: "Genuine medicines" },
-    { icon: Stethoscope, label: "Expert consultation" },
-    { icon: Leaf, label: "Natural & gentle" },
-    { icon: HeartPulse, label: "Patient-first care" },
-  ];
   return (
-    <section className="border-y border-border bg-secondary/60">
-      <div className="container-prose py-6 grid grid-cols-2 md:grid-cols-4 gap-y-4 gap-x-8">
-        {items.map(({ icon: Icon, label }) => (
-          <div key={label} className="flex items-center gap-3 text-sm text-foreground/80">
-            <Icon className="h-4 w-4 text-gold" />
-            <span>{label}</span>
-          </div>
+    <section aria-label="Store announcements" className="bg-primary text-primary-foreground overflow-hidden">
+      <div className="hidden md:flex container-prose justify-between items-center py-4 text-sm font-semibold">
+        {items.map((t) => (
+          <span key={t}>{t}</span>
         ))}
       </div>
-    </section>
-  );
-}
-
-/* ---------------- About ---------------- */
-function About() {
-  return (
-    <section id="about" className="py-24 lg:py-32">
-      <div className="container-prose grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
-        <div className="lg:col-span-5 order-2 lg:order-1">
-          <img
-            src={aboutImage}
-            alt="Close-up of homeopathic remedy bottles and pellets"
-            width={1200}
-            height={1400}
-            loading="lazy"
-            className="rounded-2xl w-full h-[480px] object-cover"
-          />
-        </div>
-        <div className="lg:col-span-7 order-1 lg:order-2">
-          <div className="flex items-center gap-3 mb-6">
-            <span className="hairline-gold w-10" />
-            <span className="eyebrow">About the clinic</span>
-          </div>
-          <h2 className="font-display text-4xl lg:text-5xl text-primary leading-[1.1]">
-            Quiet, careful homeopathy — close to home.
-          </h2>
-          <div className="mt-8 space-y-5 text-foreground/80 leading-relaxed text-[1.02rem] max-w-2xl">
-            <p>
-              Dev Homoeopathic Medical Store And Clinic has been serving patients
-              in Chinhat, Lucknow by providing quality homeopathic medicines and
-              trusted healthcare guidance.
-            </p>
-            <p>
-              We focus on personalised treatment, genuine medicines, affordable
-              pricing and patient-first care — treating each family member with
-              the time and attention their case deserves.
-            </p>
-            <p>
-              Our goal is to make homeopathic healthcare accessible and reliable
-              for every family in our neighbourhood.
-            </p>
-          </div>
-
-          <div className="mt-10 grid sm:grid-cols-2 gap-x-10 gap-y-4">
-            {[
-              "Personalised case-taking",
-              "Maximum discount on medicines",
-              "All major homeopathic brands",
-              "Follow-up & long-term care",
-            ].map((t) => (
-              <div key={t} className="flex items-start gap-3">
-                <Check className="h-5 w-5 mt-0.5 text-gold shrink-0" />
-                <span className="text-sm text-foreground/85">{t}</span>
-              </div>
-            ))}
-          </div>
+      <div className="md:hidden py-3.5">
+        <div className="flex w-max ticker">
+          {row}
+          {row}
         </div>
       </div>
     </section>
@@ -304,61 +263,47 @@ function About() {
 function WhyUs() {
   const items = [
     {
-      icon: ShieldCheck,
-      title: "Genuine Homeopathic Medicines",
-      body: "Sourced directly from established manufacturers — every bottle is verified.",
+      icon: Truck,
+      title: "Free Home Delivery",
+      body: "Get your medicines delivered across Lucknow at no extra cost.",
     },
     {
-      icon: Activity,
-      title: "Maximum Discount Available",
-      body: "Honest pricing on every prescription so long-term treatment stays affordable.",
+      icon: BadgePercent,
+      title: "Heavy Discount",
+      body: "Genuine 10–20% off on every medicine, every single day.",
     },
     {
-      icon: Stethoscope,
-      title: "Experienced Doctor Consultation",
-      body: "Thoughtful case-taking and considered prescriptions, not rushed visits.",
+      icon: PackageCheck,
+      title: "All Range Available",
+      body: "Complete Indian and German homeopathic stock under one roof.",
     },
     {
-      icon: HeartPulse,
-      title: "Patient-Centered Treatment",
-      body: "We listen first. Every plan is built around the person, not the symptom alone.",
-    },
-    {
-      icon: Leaf,
-      title: "Trusted Local Clinic",
-      body: "A familiar face in the neighbourhood, here for families across Chinhat.",
-    },
-    {
-      icon: MapPin,
-      title: "Convenient Location in Chinhat",
-      body: "Right at Adarsh Nagar Chauraha, opposite Citycart — easy to reach, easy to park.",
+      icon: MoonStar,
+      title: "Open Till Late Night",
+      body: "Walk in or call any day — we are open till 11 PM.",
     },
   ];
   return (
-    <section id="why" className="py-24 lg:py-32 bg-secondary/40 border-y border-border">
+    <section id="why" className="py-20 lg:py-28 bg-tint">
       <div className="container-prose">
-        <div className="grid lg:grid-cols-12 gap-10 mb-14">
-          <div className="lg:col-span-5">
-            <div className="flex items-center gap-3 mb-6">
-              <span className="hairline-gold w-10" />
-              <span className="eyebrow">Why families choose us</span>
-            </div>
-            <h2 className="font-display text-4xl lg:text-5xl text-primary leading-[1.1]">
-              Care that earns its trust, visit after visit.
-            </h2>
-          </div>
-          <p className="lg:col-span-6 lg:col-start-7 text-muted-foreground leading-relaxed self-end">
-            We're not the loudest clinic in Lucknow — we're the one patients
-            return to. Six small commitments shape every consultation and every
-            prescription that leaves our counter.
+        <div className="text-center max-w-2xl mx-auto">
+          <h2 className="font-display font-black text-3xl lg:text-5xl text-primary leading-tight">
+            Why Customers Trust Us
+          </h2>
+          <p className="mt-4 text-muted-foreground">
+            Everything you need from a homeopathic store — in one place.
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border rounded-2xl overflow-hidden">
+        <div className="mt-14 grid sm:grid-cols-2 gap-6 lg:gap-8">
           {items.map(({ icon: Icon, title, body }) => (
-            <div key={title} className="bg-background p-8 lg:p-10">
-              <Icon className="h-6 w-6 text-gold" />
-              <h3 className="mt-6 font-display text-xl text-foreground leading-snug">
+            <div
+              key={title}
+              className="card-soft p-8 lg:p-10 relative overflow-hidden"
+            >
+              <span className="absolute inset-x-0 top-0 h-1 bg-primary" aria-hidden />
+              <Icon className="h-8 w-8 text-primary" strokeWidth={1.6} />
+              <h3 className="mt-6 font-display font-bold text-xl text-foreground">
                 {title}
               </h3>
               <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
@@ -372,164 +317,243 @@ function WhyUs() {
   );
 }
 
+/* ---------------- Store Photos ---------------- */
+function StorePhotos() {
+  return (
+    <section id="store" className="py-20 lg:py-28">
+      <div className="container-prose">
+        <div className="text-center max-w-2xl mx-auto">
+          <span className="eyebrow-pill">Real Store · Real Stock</span>
+          <h2 className="mt-5 font-display font-black text-3xl lg:text-5xl text-primary leading-tight">
+            Our Store — See It Yourself
+          </h2>
+          <p className="mt-4 text-muted-foreground">
+            What you see is what we have — fully stocked, always ready.
+          </p>
+        </div>
+
+        <div className="mt-14 grid lg:grid-cols-2 gap-6">
+          <PhotoCard src={storeAsset.url} caption="Main pharmacy shelves" tall />
+          <div className="grid gap-6">
+            <PhotoCard src={storeAsset.url} caption="German range section" />
+            <PhotoCard src={storeAsset.url} caption="Consultation counter" />
+          </div>
+        </div>
+        <div className="mt-6">
+          <PhotoCard src={storeAsset.url} caption="Indian & German homeopathic medicines — fully stocked" wide />
+        </div>
+
+        <p className="mt-16 text-center max-w-3xl mx-auto font-display italic font-medium text-2xl lg:text-3xl text-primary leading-snug">
+          “A real, fully stocked homeopathic store serving Lucknow — visit us or
+          call us, we are always ready.”
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function PhotoCard({
+  src,
+  caption,
+  tall,
+  wide,
+}: {
+  src: string;
+  caption: string;
+  tall?: boolean;
+  wide?: boolean;
+}) {
+  return (
+    <figure className="card-soft overflow-hidden relative">
+      <img
+        src={src}
+        alt={caption}
+        loading="lazy"
+        className={`w-full object-cover ${
+          tall ? "h-[480px] lg:h-[620px]" : wide ? "h-[280px] lg:h-[360px]" : "h-[230px] lg:h-[298px]"
+        }`}
+      />
+      <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent text-white text-sm font-medium px-5 py-4">
+        {caption}
+      </figcaption>
+    </figure>
+  );
+}
+
+/* ---------------- Banner Card ---------------- */
+function BannerCard() {
+  const mini = [
+    { icon: CalendarCheck, label: "Appointment" },
+    { icon: Truck, label: "Delivery" },
+    { icon: BadgePercent, label: "Discount" },
+    { icon: HelpCircle, label: "Query" },
+  ];
+  return (
+    <section className="py-20 lg:py-28 bg-tint">
+      <div className="container-prose">
+        <div className="rounded-[24px] bg-cream border border-gold/40 overflow-hidden shadow-[0_4px_24px_rgba(0,0,0,0.07)]">
+          <div className="bg-primary text-primary-foreground text-center text-xs sm:text-sm font-semibold tracking-wide py-3 px-4">
+            ✦ Free Home Delivery · 10–20% Off · Indian & German Range
+          </div>
+
+          <div className="grid lg:grid-cols-5 gap-10 p-7 sm:p-10 lg:p-14 items-center">
+            <div className="lg:col-span-3">
+              <h3 className="font-display font-black text-2xl lg:text-4xl text-primary leading-tight">
+                Dev Homoeopathic Medical Store & Clinic
+              </h3>
+              <p className="mt-3 text-sm text-foreground/70">
+                Serving Chinhat, Lucknow with all ranges of Indian and German homeopathic medicines.
+              </p>
+
+              <div className="mt-7 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {mini.map(({ icon: Icon, label }) => (
+                  <div
+                    key={label}
+                    className="card-soft p-4 text-center"
+                  >
+                    <Icon className="h-5 w-5 text-primary mx-auto" />
+                    <p className="mt-2 text-xs font-bold text-foreground">{label}</p>
+                  </div>
+                ))}
+              </div>
+
+              <p className="mt-7 flex items-start gap-2 text-sm text-foreground/75">
+                <MapPin className="h-4 w-4 mt-0.5 text-primary shrink-0" />
+                Basement · Ram Ashrey Square, Chinhat, Lucknow
+              </p>
+            </div>
+
+            <div className="lg:col-span-2">
+              <div className="rounded-[20px] bg-primary text-primary-foreground p-7 lg:p-9 text-center">
+                <p className="text-[11px] uppercase tracking-[0.2em] text-primary-foreground/75 font-semibold">
+                  Call or WhatsApp
+                </p>
+                <p className="mt-3 font-display font-black text-3xl lg:text-4xl tracking-tight">
+                  {PHONE}
+                </p>
+                <p className="mt-2 text-xs text-primary-foreground/80">Open till 11 PM · Every day</p>
+                <div className="mt-6 flex flex-col sm:flex-row gap-2 justify-center">
+                  <a
+                    href={`tel:${PHONE}`}
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-gold text-gold-foreground px-5 py-2.5 text-sm font-bold hover:opacity-90"
+                  >
+                    <Phone className="h-4 w-4" /> Call
+                  </a>
+                  <a
+                    href={WA_BASE}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--whatsapp)] text-white px-5 py-2.5 text-sm font-bold"
+                  >
+                    <MessageCircle className="h-4 w-4" /> WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- About ---------------- */
+function About() {
+  return (
+    <section id="about" className="py-20 lg:py-28">
+      <div className="container-prose grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="lg:col-span-5">
+          <div className="card-soft overflow-hidden">
+            <img
+              src={storeAsset.url}
+              alt="Inside Dev Homoeopathic Medical Store, Chinhat, Lucknow"
+              loading="lazy"
+              className="w-full h-[460px] lg:h-[560px] object-cover"
+            />
+          </div>
+        </div>
+        <div className="lg:col-span-7">
+          <span className="eyebrow-pill">About Us</span>
+          <h2 className="mt-5 font-display font-black text-3xl lg:text-5xl text-primary leading-tight">
+            Serving Lucknow With Natural Medicine
+          </h2>
+          <p className="mt-3 font-display font-bold text-lg text-foreground">
+            Surendra Singh · Proprietor
+          </p>
+          <div className="mt-6 space-y-4 text-foreground/80 leading-relaxed max-w-2xl">
+            <p>
+              Dev Homoeopathic Medical Store & Clinic is a trusted, family-run
+              pharmacy in Chinhat, Lucknow. We stock all ranges of Indian and
+              German homeopathic medicines — so families never have to search in
+              more than one place.
+            </p>
+            <p>
+              Our shop is located in the <strong>basement</strong> of Ram Ashrey
+              Square at Adarsh Nagar Chauraha, opposite Citycart — easy to find,
+              easy to reach. Community trust is what we have built over the years,
+              one prescription at a time.
+            </p>
+          </div>
+
+          <p className="mt-7 inline-block bg-tint text-primary font-semibold text-sm px-4 py-3 rounded-xl border-l-4 border-primary">
+            Primarily a Medical Store — Consultation available on request.
+          </p>
+
+          <div className="mt-8 card-soft p-5 flex items-center gap-4 max-w-sm">
+            <span className="grid h-11 w-11 place-items-center rounded-full bg-primary/10 text-primary">
+              <Clock className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-semibold">
+                Store hours
+              </p>
+              <p className="font-display font-bold text-foreground">Open daily till 11:00 PM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ---------------- Services ---------------- */
 function Services() {
   const services = [
-    { icon: Stethoscope, name: "Homeopathic Consultation", note: "First visit & case study" },
-    { icon: HeartPulse, name: "Chronic Disease Management", note: "Long-term care plans" },
-    { icon: Leaf, name: "All Homeopathic Medicines", note: "Every major brand stocked" },
-    { icon: Baby, name: "Child Healthcare", note: "Gentle care for little ones" },
-    { icon: Flower2, name: "Women’s Health Support", note: "Hormonal & general wellness" },
-    { icon: ShieldCheck, name: "General Wellness", note: "Everyday concerns" },
-    { icon: Activity, name: "Lifestyle & Preventive Care", note: "Diet, sleep, stress" },
-    { icon: CalendarClock, name: "Follow-up Consultations", note: "Track and adjust" },
+    {
+      icon: Pill,
+      title: "Homeopathic Medicines",
+      body: "Indian & German — all brands, all potencies, always in stock.",
+    },
+    {
+      icon: Truck,
+      title: "Free Home Delivery",
+      body: "Order on WhatsApp or call — we deliver across Lucknow at no cost.",
+    },
+    {
+      icon: BadgePercent,
+      title: "10–20% Discount",
+      body: "Honest discount on every range, every prescription, every day.",
+    },
   ];
   return (
-    <section id="services" className="py-24 lg:py-32">
+    <section id="services" className="py-20 lg:py-28 bg-tint">
       <div className="container-prose">
-        <div className="max-w-2xl mb-14">
-          <div className="flex items-center gap-3 mb-6">
-            <span className="hairline-gold w-10" />
-            <span className="eyebrow">What we offer</span>
-          </div>
-          <h2 className="font-display text-4xl lg:text-5xl text-primary leading-[1.1]">
-            Services for every member of the family.
+        <div className="text-center max-w-2xl mx-auto">
+          <h2 className="font-display font-black text-3xl lg:text-5xl text-primary leading-tight">
+            What We Offer
           </h2>
-          <p className="mt-6 text-muted-foreground leading-relaxed">
-            From a child's first cough to long-term chronic care, our clinic
-            offers complete homeopathic support — paired with a fully stocked
-            pharmacy so you never leave empty-handed.
+          <p className="mt-4 text-muted-foreground">
+            Simple, dependable services built around the medicines you need.
           </p>
         </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {services.map(({ icon: Icon, name, note }) => (
-            <div
-              key={name}
-              className="group rounded-xl border border-border bg-background p-6 hover:border-primary/40 hover:-translate-y-0.5 transition-all duration-300"
-            >
-              <Icon className="h-5 w-5 text-primary" />
-              <h3 className="mt-5 font-display text-lg text-foreground leading-snug">
-                {name}
-              </h3>
-              <p className="mt-2 text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                {note}
-              </p>
+        <div className="mt-14 grid md:grid-cols-3 gap-6 lg:gap-8">
+          {services.map(({ icon: Icon, title, body }) => (
+            <div key={title} className="card-soft p-8 lg:p-10">
+              <Icon className="h-8 w-8 text-primary" strokeWidth={1.6} />
+              <h3 className="mt-6 font-display font-bold text-xl text-foreground">{title}</h3>
+              <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{body}</p>
             </div>
           ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- Featured Quote ---------------- */
-function Quote() {
-  return (
-    <section className="py-24 lg:py-32 bg-primary text-primary-foreground">
-      <div className="container-prose text-center max-w-4xl">
-        <div className="flex items-center justify-center gap-3 mb-8 opacity-80">
-          <span className="hairline-gold w-10" />
-          <span className="eyebrow text-primary-foreground/80">Our promise</span>
-          <span className="hairline-gold w-10" />
-        </div>
-        <blockquote className="font-display text-3xl sm:text-4xl lg:text-[3rem] leading-[1.2] italic">
-          “All Homoeopathic medicines are available with maximum discount and
-          trusted doctor consultation.”
-        </blockquote>
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href={`tel:${PHONE}`}
-            className="inline-flex items-center gap-2 rounded-full bg-gold text-gold-foreground px-6 py-3 text-sm font-medium hover:opacity-90 transition-opacity"
-          >
-            <Phone className="h-4 w-4" /> Call {PHONE}
-          </a>
-          <a
-            href={WHATSAPP}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/30 px-6 py-3 text-sm hover:bg-primary-foreground/10 transition-colors"
-          >
-            <MessageCircle className="h-4 w-4" /> Message on WhatsApp
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- Testimonials ---------------- */
-function Testimonials() {
-  const reviews = [
-    { quote: "Trusted pharmacy with good service.", name: "Tiger X Gaming" },
-    { quote: "Homeopathic medicine all company available.", name: "Radha Kumari" },
-  ];
-  return (
-    <section id="testimonials" className="py-24 lg:py-32">
-      <div className="container-prose">
-        <div className="flex items-end justify-between flex-wrap gap-6 mb-14">
-          <div>
-            <div className="flex items-center gap-3 mb-6">
-              <span className="hairline-gold w-10" />
-              <span className="eyebrow">Patient stories</span>
-            </div>
-            <h2 className="font-display text-4xl lg:text-5xl text-primary leading-[1.1] max-w-2xl">
-              Kind words from the people we care for.
-            </h2>
-          </div>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-6">
-          {reviews.map((r, i) => (
-            <figure
-              key={i}
-              className="rounded-2xl border border-border bg-background p-8 lg:p-10"
-            >
-              <div className="flex gap-1 text-gold mb-6">
-                {Array.from({ length: 5 }).map((_, k) => (
-                  <Star key={k} className="h-4 w-4 fill-current" />
-                ))}
-              </div>
-              <blockquote className="font-display text-xl lg:text-2xl text-foreground leading-snug">
-                “{r.quote}”
-              </blockquote>
-              <figcaption className="mt-8 flex items-center gap-3 text-sm text-muted-foreground">
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-secondary text-primary font-display">
-                  {r.name[0]}
-                </span>
-                <span>— {r.name}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- FAQ ---------------- */
-function FAQSection() {
-  return (
-    <section id="faq" className="py-24 lg:py-32 bg-secondary/40 border-y border-border">
-      <div className="container-prose grid lg:grid-cols-12 gap-12">
-        <div className="lg:col-span-4">
-          <div className="flex items-center gap-3 mb-6">
-            <span className="hairline-gold w-10" />
-            <span className="eyebrow">Common questions</span>
-          </div>
-          <h2 className="font-display text-4xl lg:text-5xl text-primary leading-[1.1]">
-            Anything else you'd like to know?
-          </h2>
-          <p className="mt-6 text-muted-foreground leading-relaxed">
-            Can't find your answer? Call or WhatsApp us on{" "}
-            <a href={`tel:${PHONE}`} className="text-primary underline-offset-4 hover:underline">
-              {PHONE}
-            </a>{" "}
-            — we usually reply within minutes during clinic hours.
-          </p>
-        </div>
-        <div className="lg:col-span-8">
-          <FAQ />
         </div>
       </div>
     </section>
@@ -539,180 +563,199 @@ function FAQSection() {
 /* ---------------- Contact ---------------- */
 function Contact() {
   return (
-    <section id="contact" className="py-24 lg:py-32">
+    <section id="contact" className="py-20 lg:py-28">
       <div className="container-prose">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <div className="flex items-center gap-3 mb-6">
-              <span className="hairline-gold w-10" />
-              <span className="eyebrow">Visit the clinic</span>
+        <div className="text-center max-w-2xl mx-auto">
+          <h2 className="font-display font-black text-3xl lg:text-5xl text-primary leading-tight">
+            Get In Touch
+          </h2>
+          <p className="mt-4 text-muted-foreground">
+            Call us, message us, or visit the store — we'll be glad to help.
+          </p>
+        </div>
+
+        <div className="mt-12 card-soft p-8 lg:p-12 max-w-3xl mx-auto">
+          <p className="font-display font-bold text-foreground text-lg">Surendra Singh</p>
+          <p className="text-sm text-muted-foreground">Proprietor · Dev Homoeopathic Medical Store & Clinic</p>
+
+          <a
+            href={`tel:${PHONE}`}
+            className="mt-8 flex items-center gap-4 group"
+          >
+            <span className="grid h-12 w-12 place-items-center rounded-full bg-primary text-primary-foreground">
+              <Phone className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-semibold">
+                Phone & WhatsApp
+              </p>
+              <p className="font-display font-black text-2xl lg:text-3xl text-primary group-hover:text-fresh">
+                {PHONE}
+              </p>
             </div>
-            <h2 className="font-display text-4xl lg:text-5xl text-primary leading-[1.1]">
-              Find us in Chinhat, Lucknow.
-            </h2>
-            <p className="mt-6 text-muted-foreground leading-relaxed max-w-md">
-              Walk in any day of the week, or get in touch first — we're glad to
-              answer questions, share availability and book a quiet time for your
-              consultation.
-            </p>
+          </a>
 
-            <ul className="mt-10 space-y-6 text-sm">
-              <ContactRow icon={MapPin} label="Address">
-                {ADDRESS}
-              </ContactRow>
-              <ContactRow icon={Clock} label="Hours">
-                Open daily · 9:00 AM – 11:00 PM
-              </ContactRow>
-              <ContactRow icon={Phone} label="Phone">
-                <a href={`tel:${PHONE}`} className="hover:text-primary">
-                  {PHONE}
-                </a>
-              </ContactRow>
-              <ContactRow icon={MessageCircle} label="WhatsApp">
-                <a
-                  href={WHATSAPP}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-primary"
-                >
-                  {PHONE}
-                </a>
-              </ContactRow>
-              <ContactRow icon={Mail} label="Email">
-                <a
-                  href="mailto:clinic@devhomoeopathic.com"
-                  className="hover:text-primary break-all"
-                >
-                  clinic@devhomoeopathic.com
-                </a>
-              </ContactRow>
-            </ul>
-
-            <div className="mt-10 flex flex-wrap gap-3">
-              <a
-                href={`tel:${PHONE}`}
-                className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-5 py-3 text-sm font-medium hover:bg-primary/90"
-              >
-                <Phone className="h-4 w-4" /> Call Now
-              </a>
-              <a
-                href={WHATSAPP}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-primary/25 px-5 py-3 text-sm text-primary hover:bg-primary/5"
-              >
-                <MessageCircle className="h-4 w-4" /> WhatsApp
-              </a>
-              <a
-                href={MAPS_DIR}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-primary/25 px-5 py-3 text-sm text-primary hover:bg-primary/5"
-              >
-                <MapPin className="h-4 w-4" /> Get Directions
-              </a>
+          <div className="mt-7 flex items-start gap-4">
+            <span className="grid h-12 w-12 place-items-center rounded-full bg-tint text-primary shrink-0">
+              <MapPin className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-semibold">
+                Address
+              </p>
+              <p className="mt-1 text-foreground/85 leading-relaxed">{ADDRESS}</p>
             </div>
           </div>
 
-          <div className="lg:col-span-7">
-            <div className="rounded-2xl overflow-hidden border border-border h-[440px] lg:h-[560px] bg-secondary">
-              <iframe
-                title="Dev Homoeopathic Medical Store And Clinic location"
-                src={MAPS_EMBED}
-                width="100%"
-                height="100%"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                style={{ border: 0 }}
-              />
-            </div>
+          <div className="mt-6 rounded-xl bg-gold/15 border-l-4 border-gold p-4 text-sm text-foreground/85">
+            <strong className="text-foreground">⚠️ Note:</strong> Our shop is located in the
+            <strong> Basement</strong> — please look for the basement entrance.
+          </div>
+
+          <div className="mt-6 flex items-center gap-4">
+            <span className="grid h-12 w-12 place-items-center rounded-full bg-tint text-primary">
+              <Clock className="h-5 w-5" />
+            </span>
+            <p className="font-display font-bold text-foreground">Open daily till 11:00 PM</p>
+          </div>
+
+          <div className="mt-8 flex flex-col sm:flex-row gap-3">
+            <a
+              href={`tel:${PHONE}`}
+              className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground py-3.5 text-sm font-bold"
+            >
+              <Phone className="h-4 w-4" /> Call Now
+            </a>
+            <a
+              href={WA_BASE}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--whatsapp)] text-white py-3.5 text-sm font-bold"
+            >
+              <MessageCircle className="h-4 w-4" /> WhatsApp
+            </a>
           </div>
         </div>
+
+        <div className="mt-12 card-soft overflow-hidden max-w-5xl mx-auto">
+          <iframe
+            title="Dev Homoeopathic Medical Store location on Google Maps"
+            src={MAPS_EMBED}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="w-full h-[360px] lg:h-[440px] border-0"
+          />
+        </div>
+
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            const form = e.currentTarget;
+            const name = (form.elements.namedItem("name") as HTMLInputElement).value;
+            const phone = (form.elements.namedItem("phone") as HTMLInputElement).value;
+            const message = (form.elements.namedItem("message") as HTMLTextAreaElement).value;
+            const text = encodeURIComponent(
+              `Hello, my name is ${name} (${phone}).\n${message}`,
+            );
+            window.open(`${WA_BASE}?text=${text}`, "_blank");
+          }}
+          className="mt-12 card-soft p-8 lg:p-10 max-w-3xl mx-auto grid gap-4"
+        >
+          <h3 className="font-display font-bold text-xl text-foreground">Send us a message</h3>
+          <div className="grid sm:grid-cols-2 gap-4">
+            <input
+              required
+              name="name"
+              placeholder="Your name"
+              className="rounded-xl border border-border bg-background px-4 py-3 text-sm focus:outline-none focus:border-primary"
+            />
+            <input
+              required
+              name="phone"
+              type="tel"
+              placeholder="Phone number"
+              className="rounded-xl border border-border bg-background px-4 py-3 text-sm focus:outline-none focus:border-primary"
+            />
+          </div>
+          <textarea
+            required
+            name="message"
+            rows={4}
+            placeholder="How can we help?"
+            className="rounded-xl border border-border bg-background px-4 py-3 text-sm focus:outline-none focus:border-primary resize-none"
+          />
+          <button
+            type="submit"
+            className="justify-self-start inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-7 py-3 text-sm font-bold hover:bg-fresh transition-colors"
+          >
+            Submit <ArrowUpRight className="h-4 w-4" />
+          </button>
+        </form>
       </div>
     </section>
-  );
-}
-
-function ContactRow({
-  icon: Icon,
-  label,
-  children,
-}: {
-  icon: React.ComponentType<{ className?: string }>;
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <li className="flex gap-4">
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-secondary text-primary">
-        <Icon className="h-4 w-4" />
-      </span>
-      <div>
-        <div className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-          {label}
-        </div>
-        <div className="mt-1 text-foreground leading-relaxed">{children}</div>
-      </div>
-    </li>
   );
 }
 
 /* ---------------- Footer ---------------- */
 function Footer() {
   return (
-    <footer className="border-t border-border bg-primary text-primary-foreground">
-      <div className="container-prose py-16 grid md:grid-cols-12 gap-10">
-        <div className="md:col-span-5">
-          <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-gold text-gold-foreground font-display text-lg">
-              D
+    <footer className="bg-primary text-primary-foreground pt-16 pb-10">
+      <div className="container-prose grid md:grid-cols-3 gap-10">
+        <div>
+          <div className="flex items-center gap-2.5">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-primary-foreground/15">
+              <Leaf className="h-5 w-5" />
             </span>
-            <span className="font-display text-xl">Dev Homoeopathic</span>
+            <span className="font-display font-extrabold">Dev Homoeopathic</span>
           </div>
-          <p className="mt-5 text-sm text-primary-foreground/75 max-w-sm leading-relaxed">
-            Complete Homeopathic Care Under One Roof — a trusted clinic and
-            pharmacy serving families across Chinhat and Lucknow.
+          <p className="mt-4 text-sm text-primary-foreground/80 leading-relaxed">
+            Medical Store & Clinic — serving Chinhat, Lucknow with Indian & German homeopathic medicines.
+          </p>
+          <p className="mt-4 text-xs uppercase tracking-[0.2em] text-primary-foreground/60 font-semibold">
+            Proprietor
+          </p>
+          <p className="text-sm">Surendra Singh</p>
+        </div>
+
+        <div>
+          <p className="text-xs uppercase tracking-[0.2em] text-primary-foreground/60 font-semibold">
+            Visit Us
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-primary-foreground/85">{ADDRESS}</p>
+          <p className="mt-3 inline-flex items-center gap-2 text-xs bg-gold/20 text-gold px-3 py-1.5 rounded-full font-semibold">
+            ⚠️ Located in the Basement
+          </p>
+          <p className="mt-4 text-sm flex items-center gap-2">
+            <Clock className="h-4 w-4" /> Open daily till 11:00 PM
           </p>
         </div>
 
-        <div className="md:col-span-3">
-          <div className="text-xs uppercase tracking-[0.2em] text-primary-foreground/60 mb-4">
-            Visit
-          </div>
-          <p className="text-sm text-primary-foreground/85 leading-relaxed">
-            Ram Ashrey Square, Matiyari,<br />
-            Opposite Citycart, Adarsh Nagar Chauraha,<br />
-            Chinhat, Lucknow, UP 226028
-          </p>
-        </div>
-
-        <div className="md:col-span-4">
-          <div className="text-xs uppercase tracking-[0.2em] text-primary-foreground/60 mb-4">
+        <div>
+          <p className="text-xs uppercase tracking-[0.2em] text-primary-foreground/60 font-semibold">
             Contact
+          </p>
+          <a href={`tel:${PHONE}`} className="mt-3 block font-display font-black text-2xl">
+            {PHONE}
+          </a>
+          <div className="mt-4 flex flex-col gap-2 text-sm">
+            <a href={`tel:${PHONE}`} className="inline-flex items-center gap-2 hover:text-gold">
+              <Phone className="h-4 w-4" /> Call us
+            </a>
+            <a
+              href={WA_BASE}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 hover:text-gold"
+            >
+              <MessageCircle className="h-4 w-4" /> WhatsApp
+            </a>
           </div>
-          <ul className="space-y-2 text-sm">
-            <li>
-              <a href={`tel:${PHONE}`} className="hover:text-gold">Phone · {PHONE}</a>
-            </li>
-            <li>
-              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="hover:text-gold">
-                WhatsApp · {PHONE}
-              </a>
-            </li>
-            <li>
-              <a href="mailto:clinic@devhomoeopathic.com" className="hover:text-gold">
-                clinic@devhomoeopathic.com
-              </a>
-            </li>
-            <li className="text-primary-foreground/75">Open daily · 9 AM – 11 PM</li>
-          </ul>
         </div>
       </div>
-      <div className="border-t border-primary-foreground/15">
-        <div className="container-prose py-6 flex flex-wrap justify-between gap-3 text-xs text-primary-foreground/60">
-          <span>© {new Date().getFullYear()} Dev Homoeopathic Medical Store And Clinic.</span>
-          <span>Chinhat · Lucknow · Uttar Pradesh</span>
-        </div>
+
+      <div className="container-prose mt-12 pt-6 border-t border-primary-foreground/15 text-xs text-primary-foreground/60 flex flex-wrap justify-between gap-2">
+        <p>© {new Date().getFullYear()} Dev Homoeopathic Medical Store & Clinic. All rights reserved.</p>
+        <p>Chinhat · Lucknow · Uttar Pradesh</p>
       </div>
     </footer>
   );

@@ -77,18 +77,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Dev Homoeopathic Medical Store And Clinic — Chinhat, Lucknow" },
+      { title: "Dev Homoeopathic Medical Store & Clinic — Chinhat, Lucknow" },
       {
         name: "description",
         content:
-          "Trusted homeopathic clinic and pharmacy in Chinhat, Lucknow. Genuine medicines, expert consultation and patient-first care. Open daily 9 AM – 11 PM.",
+          "Homeopathic medical store in Lucknow (Chinhat). Indian & German all range medicines, free home delivery, 10–20% off. Call 9838722334. Open till 11 PM.",
       },
-      { name: "theme-color", content: "#1E4D3D" },
-      { property: "og:title", content: "Dev Homoeopathic Medical Store And Clinic" },
+      {
+        name: "keywords",
+        content:
+          "homeopathic medical store Lucknow, homeopathic pharmacy Chinhat, homeopathy Lucknow, German homeopathic medicines Lucknow",
+      },
+      { name: "theme-color", content: "#1b4d1e" },
+      { property: "og:title", content: "Dev Homoeopathic Medical Store & Clinic" },
       {
         property: "og:description",
         content:
-          "Quality homeopathic medicines and trusted doctor consultation in Chinhat, Lucknow.",
+          "Indian & German homeopathic medicines, free home delivery and heavy discount across Lucknow.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -99,7 +104,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap",
       },
     ],
   }),
