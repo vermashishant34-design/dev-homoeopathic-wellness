@@ -88,7 +88,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "homeopathic medical store Lucknow, homeopathic pharmacy Chinhat, homeopathy Lucknow, German homeopathic medicines Lucknow",
       },
-      { name: "theme-color", content: "#1b4d1e" },
+      { name: "theme-color", content: "#003d1a" },
       { property: "og:title", content: "Dev Homoeopathic Medical Store & Clinic" },
       {
         property: "og:description",
