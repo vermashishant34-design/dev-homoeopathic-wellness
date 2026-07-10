@@ -88,7 +88,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "homeopathic medical store Lucknow, homeopathic pharmacy Chinhat, homeopathy Lucknow, German homeopathic medicines Lucknow",
       },
-      { name: "theme-color", content: "#1b4d1e" },
+      { name: "theme-color", content: "#003d1a" },
       { property: "og:title", content: "Dev Homoeopathic Medical Store & Clinic" },
       {
         property: "og:description",
@@ -104,7 +104,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap",
       },
     ],
   }),
